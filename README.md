@@ -21,3 +21,7 @@
 ## 注意
 - 報價來源可能延遲或失敗，僅供參考。
 - 請勿把 token、chat id、持倉資料提交到公開 repo。
+
+## 後來加入
+- `dca_check/`：加碼條件檢查與「盤中預警：止跌跡象」。`python dca_check/dca_check.py` 收盤後算條件；加 `--intraday` 盤中看止跌訊號（盤中不再破昨低、翻紅等，當天只提醒一次）。只輸出 JSON，不下單。`config.json` 的資金、批次、持股皆為範例，請改成自己的。外資訊號需自備 `market_chips.py`，沒有就自動略過。需 `pip install yfinance requests`。
+- `fx_watch/fx_watch.py`：美元／台幣換匯監控（永豐、玉山牌告 vs 近一年百分位，綠燈／黃燈／深綠燈才通知）。設 `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`（可放同資料夾的 .env，需 python-dotenv），`python fx_watch/fx_watch.py --test` 測試。玉山減碼數字請依自己的優惠調整。

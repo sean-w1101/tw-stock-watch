@@ -4,3 +4,5 @@ state.json
 *.bak*
 logs/
 .env
+fx_watch_state.json
+log/
