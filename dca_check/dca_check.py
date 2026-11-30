@@ -70,8 +70,8 @@ except Exception as e:
     out["errors"].append(f"跌停家數取得失敗:{str(e)[:60]}"); sig["跌停家數收斂"]=None
 # d) 外資現貨賣超縮到 -300億內
 try:
-    CHIPS=os.path.join(HERE,"market_chips.py")   # 選用：自備的籌碼摘要腳本（輸出每日外資現貨億元）；沒有就略過這個訊號
-    if not os.path.exists(CHIPS): raise FileNotFoundError("未提供 market_chips.py，略過外資訊號")
+    CHIPS=os.path.join(HERE,"..","market_chips.py")   # 籌碼摘要腳本（輸出每日外資現貨億元）；找不到就略過這個訊號
+    if not os.path.exists(CHIPS): raise FileNotFoundError("找不到 ../market_chips.py，略過外資訊號")
     t=subprocess.run([sys.executable,"-X","utf8",CHIPS,"5"],capture_output=True,text=True,timeout=120,encoding="utf8").stdout
     rows=[l.split() for l in t.splitlines() if re.match(r"^\d{4}-\d\d-\d\d",l)]
     if rows and rows[-1][0]==today:

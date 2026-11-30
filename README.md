@@ -25,3 +25,8 @@
 ## 後來加入
 - `dca_check/`：加碼條件檢查與「盤中預警：止跌跡象」。`python dca_check/dca_check.py` 收盤後算條件；加 `--intraday` 盤中看止跌訊號（盤中不再破昨低、翻紅等，當天只提醒一次）。只輸出 JSON，不下單。`config.json` 的資金、批次、持股皆為範例，請改成自己的。外資訊號需自備 `market_chips.py`，沒有就自動略過。需 `pip install yfinance requests`。
 - `fx_watch/fx_watch.py`：美元／台幣換匯監控（永豐、玉山牌告 vs 近一年百分位，綠燈／黃燈／深綠燈才通知）。設 `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`（可放同資料夾的 .env，需 python-dotenv），`python fx_watch/fx_watch.py --test` 測試。玉山減碼數字請依自己的優惠調整。
+
+## 再後來加入
+- `market_report/`：晨報／晚報數據。`python market_report/run.py --morning`（美股收盤、台指期夜盤、台積電 ADR 溢價、美股持倉損益）、`--evening`（加權、量能、均線、三大法人、持倉損益、大盤回穩訊號）。加 `--dry` 只印不發。持倉在 `market_report/holdings.json` 與 `run.py` 的 `US_HOLDINGS`（皆為範例，請改）。可選：設環境變數 `V33_DIR` 指向自己的交易系統資料夾才會多一段晚盤狀態，不設就略過。
+- `market_chips.py`：三大法人籌碼摘要（外資／投信現貨、台指期淨口、外資選擇權），`python market_chips.py 5`；`dca_check` 的外資訊號會用它。
+- `prompts/`：給 Claude Code 排程用的「晨報新聞解讀」「晚間加值分析」prompt 範本（需自己填路徑、chat_id、持倉）。沒有 Claude 的人可以只用上面的腳本。
