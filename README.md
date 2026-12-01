@@ -33,3 +33,4 @@
 
 ## 再再後來加入
 - `flight_tips/flight_tips.py`：機票便宜買法檢查表（離線，不查即時票價）。`python -X utf8 flight_tips/flight_tips.py --to 東京 --depart 2027-03-12 --back 2027-03-19`，依提前天數、月份、出發／回程星期給提示與前後 3 天替代日期，並附 Google Flights 連結。規則是經驗法則，實際價格請看價格日曆。
+- `flight_watch/flight_watch.py`：機票價格日報（查 Google Flights 公開票價，唯讀）。每組日期查去程、回程最便宜的直飛，加總成來回價，與上次比較、記歷史最低、算多人合計。改檔內 `TRIP` 的目的地與日期組後 `python -X utf8 flight_watch/flight_watch.py --dry` 試跑。需 `pip install fast-flights`。
