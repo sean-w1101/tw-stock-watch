@@ -30,3 +30,6 @@
 - `market_report/`：晨報／晚報數據。`python market_report/run.py --morning`（美股收盤、台指期夜盤、台積電 ADR 溢價、美股持倉損益）、`--evening`（加權、量能、均線、三大法人、持倉損益、大盤回穩訊號）。加 `--dry` 只印不發。持倉在 `market_report/holdings.json` 與 `run.py` 的 `US_HOLDINGS`（皆為範例，請改）。可選：設環境變數 `V33_DIR` 指向自己的交易系統資料夾才會多一段晚盤狀態，不設就略過。
 - `market_chips.py`：三大法人籌碼摘要（外資／投信現貨、台指期淨口、外資選擇權），`python market_chips.py 5`；`dca_check` 的外資訊號會用它。
 - `prompts/`：給 Claude Code 排程用的「晨報新聞解讀」「晚間加值分析」prompt 範本（需自己填路徑、chat_id、持倉）。沒有 Claude 的人可以只用上面的腳本。
+
+## 再再後來加入
+- `flight_tips/flight_tips.py`：機票便宜買法檢查表（離線，不查即時票價）。`python -X utf8 flight_tips/flight_tips.py --to 東京 --depart 2027-03-12 --back 2027-03-19`，依提前天數、月份、出發／回程星期給提示與前後 3 天替代日期，並附 Google Flights 連結。規則是經驗法則，實際價格請看價格日曆。
